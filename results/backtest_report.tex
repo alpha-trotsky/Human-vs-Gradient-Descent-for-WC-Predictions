@@ -4,6 +4,7 @@
 \usepackage{amsmath}
 \usepackage{hyperref}
 \usepackage{parskip}
+\usepackage{float}
 
 \title{\textbf{WC 2026 McHale--Copula Backtest Report}\\[0.4em]
        \large Moneyline Value Betting \& Asymmetric-Result Hypothesis}
@@ -64,26 +65,26 @@ The 2-cent threshold filters out noise near the bid--ask spread.
 
 \subsection{Results}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
-\caption{Overall moneyline backtest results (72 matches, all WC~2026).}
+\caption{Overall moneyline backtest results (70 matches, all WC~2026).}
 \begin{tabular}{lrrrr}
 \toprule
 Subset & Bets & Staked & Net PnL & ROI \\
 \midrule
-All bets  & 182 & \$182 & \$--4.15 & --2.3\% \\
-\quad BUY  & 100 & \$100 & \$--3.28 & --3.3\% \\
-\quad SELL &  82 & \$82  & \$--0.87 & --1.1\% \\
+All bets  & 182 & \$182 & --\$4.15 & --2.3\% \\
+\quad BUY  & 100 & \$100 & --\$3.28 & --3.3\% \\
+\quad SELL &  82 & \$82  & --\$0.87 & --1.1\% \\
 \midrule
 By outcome type & & & & \\
-\quad Home win &  60 & \$60 & \$--2.02 & --3.4\% \\
-\quad Draw     &  56 & \$56 & \$--1.32 & --2.4\% \\
-\quad Away win &  66 & \$66 & \$--0.81 & --1.2\% \\
+\quad Home win &  60 & \$60 & --\$2.02 & --3.4\% \\
+\quad Draw     &  56 & \$56 & --\$1.32 & --2.4\% \\
+\quad Away win &  66 & \$66 & --\$0.81 & --1.2\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Bucket analysis -- moneyline backtest.}
 \begin{tabular}{lrrrr}
@@ -91,10 +92,10 @@ By outcome type & & & & \\
 Bucket & Bets & Net PnL & ROI & Hit\% \\
 \midrule
 Both teams score $\geq 4$ goals     &  0 &    --   &    --   & -- \\
-Asymmetric (min $\leq 1$, max $\geq 3$) & 70 & \$--7.97 & --11.4\% & -- \\
-\quad BUY contracts                 & 44 & \$--4.34 &  --9.9\% &  2\% \\
-\quad SELL contracts                & 26 & \$--3.63 & --14.0\% & 88\% \\
-SELL with implied $> 80\%$          & 17 & \$+0.96  &  +5.6\%  & 82\% \\
+Asymmetric (min $\leq 1$, max $\geq 3$) & 70 & --\$7.97 & --11.4\% & -- \\
+\quad BUY contracts                 & 44 & --\$4.34 &  --9.9\% &  2\% \\
+\quad SELL contracts                & 26 & --\$3.63 & --14.0\% & 88\% \\
+SELL with implied $> 80\%$          & 17 & +\$0.96  &  +5.6\%  & 82\% \\
 BUY  with implied $> 80\%$          &  0 &    --    &    --    &  -- \\
 \bottomrule
 \end{tabular}
@@ -114,7 +115,7 @@ marginal sell edge.
 
 Asymmetric matches (one team scores 3+, other scores $\leq 1$) were
 harmful: the model's BUY signals in lopsided matches had only a 2\% hit
-rate -- most of them draw BUYs (22 bets, 0 hits, \$--3.13) -- and its SELL
+rate -- most of them draw BUYs (22 bets, 0 hits, --\$3.13) -- and its SELL
 signals against the favourite lost because the favourite duly won (home-win
 SELLs hit 15/15). The model systematically over-estimates draw probability
 for mismatched pairs: in matches with a market favourite above 65\%, its
@@ -147,34 +148,34 @@ only total-match-goals markets, not individual team scoring markets.
 
 \subsection{Results}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Totals backtest by over line (32 qualifying matches).}
 \begin{tabular}{lrrrrrr}
 \toprule
 Over line & Bets & Hits & Hit\% & Avg implied & Net PnL & ROI \\
 \midrule
-2.5 & 32 & 22 & 68.8\% & 71.0\% & \$--0.71 & --2.2\% \\
-3.5 & 32 & 17 & 53.1\% & 52.8\% & \$+0.12  & +0.4\% \\
-4.5 & 32 & 10 & 31.2\% & 32.5\% & \$--0.40 & --1.2\% \\
-5.5 & 32 &  6 & 18.8\% & 20.2\% & \$--0.45 & --1.4\% \\
-6.5 & 14 &  1 &  7.1\% &  9.0\% & \$--0.26 & --1.9\% \\
+2.5 & 32 & 22 & 68.8\% & 71.0\% & --\$0.71 & --2.2\% \\
+3.5 & 32 & 17 & 53.1\% & 52.8\% & +\$0.12  & +0.4\% \\
+4.5 & 32 & 10 & 31.2\% & 32.5\% & --\$0.40 & --1.2\% \\
+5.5 & 32 &  6 & 18.8\% & 20.2\% & --\$0.45 & --1.4\% \\
+6.5 & 14 &  1 &  7.1\% &  9.0\% & --\$0.26 & --1.9\% \\
 \midrule
-\textbf{Total} & \textbf{142} & 56 & 39.4\% & -- & \textbf{\$--1.70} & \textbf{--1.2\%} \\
+\textbf{Total} & \textbf{142} & 56 & 39.4\% & -- & \textbf{--\$1.70} & \textbf{--1.2\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Totals backtest by actual match outcome (all scores known).}
 \begin{tabular}{lrrr}
 \toprule
 Actual result type & Bets & Net PnL & ROI \\
 \midrule
-Strong team wins asymmetrically ($\geq 3$ goals, weak $\leq 1$) & 93 & \$+0.38 & +0.4\% \\
-Strong team wins, but not asymmetrically & 29 & \$--0.84 & --2.9\% \\
-Draw & 20 & \$--1.24 & --6.2\% \\
+Strong team wins asymmetrically ($\geq 3$ goals, weak $\leq 1$) & 93 & +\$0.38 & +0.4\% \\
+Strong team wins, but not asymmetrically & 29 & --\$0.84 & --2.9\% \\
+Draw & 20 & --\$1.24 & --6.2\% \\
 Upset (weak team wins) & 0 & -- & -- \\
 \bottomrule
 \end{tabular}
@@ -215,17 +216,17 @@ low-scoring draw remains the primary risk to the asymmetric hypothesis.
 
 \section{Summary}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \caption{Combined backtest summary.}
 \begin{tabular}{lrrrr}
 \toprule
 Backtest & Matches & Bets & Net PnL & ROI \\
 \midrule
-WDL moneyline value betting    & 72 & 182 & \$--4.15 & --2.3\% \\
-\quad of which: SELL implied $>80\%$ & -- & 17 & \$+0.96 & +5.6\% \\
-Total-goals BUY (fav $>65\%$) & 32 & 142 & \$--1.70 & --1.2\% \\
-\quad of which: asymmetric matches & -- & 93 & \$+0.38 & +0.4\% \\
+WDL moneyline value betting    & 70 & 182 & --\$4.15 & --2.3\% \\
+\quad of which: SELL implied $>80\%$ & -- & 17 & +\$0.96 & +5.6\% \\
+Total-goals BUY (fav $>65\%$) & 32 & 142 & --\$1.70 & --1.2\% \\
+\quad of which: asymmetric matches & -- & 93 & +\$0.38 & +0.4\% \\
 \bottomrule
 \end{tabular}
 \end{table}
