@@ -114,9 +114,11 @@ marginal sell edge.
 
 Asymmetric matches (one team scores 3+, other scores $\leq 1$) were
 harmful: the model's BUY signals in lopsided matches had only a 2\% hit
-rate, and SELL signals were wiped out when draws unexpectedly occurred (e.g.\
-Portugal~1--1 DR~Congo, Canada~1--1 Bosnia). The model systematically
-over-estimates draw probability for mismatched pairs.
+rate -- most of them draw BUYs (22 bets, 0 hits, \$--3.13) -- and its SELL
+signals against the favourite lost because the favourite duly won (home-win
+SELLs hit 15/15). The model systematically over-estimates draw probability
+for mismatched pairs: in matches with a market favourite above 65\%, its
+average draw probability was 21\% against the market's 13\%.
 
 \bigskip
 
@@ -237,7 +239,7 @@ The most actionable takeaways are:
   \item The asymmetric-result signal (97\% of weak teams scored $\leq 1$
         goal when the favourite implied win prob exceeded 65\%) is real, but
         requires individual team scoring markets to exploit directly.
-  \item The McHale--Copula model underestimates draw probability for
+  \item The McHale--Copula model over-estimates draw probability for
         mismatched pairs, which is the primary source of BUY losses in
         asymmetric contexts.
 \end{enumerate}
